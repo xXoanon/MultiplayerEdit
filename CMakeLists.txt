@@ -2,15 +2,33 @@ cmake_minimum_required(VERSION 3.25)
 
 set(GEODE_PACKAGE_ZSTD ON)
 
-project(MultiplayerEdit VERSION 0.5.0)
-
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS OR "${GEODE_TARGET_PLATFORM}" STREQUAL "iOS")
+    set(CMAKE_OSX_ARCHITECTURES "arm64")
+    if (NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR CMAKE_OSX_DEPLOYMENT_TARGET STREQUAL "")
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum iOS deployment target" FORCE)
+    endif()
+elseif (CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin" AND (NOT DEFINED CMAKE_SYSTEM_NAME OR CMAKE_SYSTEM_NAME STREQUAL "" OR CMAKE_SYSTEM_NAME STREQUAL "Darwin") AND (NOT DEFINED GEODE_TARGET_PLATFORM OR "${GEODE_TARGET_PLATFORM}" STREQUAL "MacOS"))
+    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
+    if (NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR CMAKE_OSX_DEPLOYMENT_TARGET STREQUAL "")
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS deployment target" FORCE)
+    endif()
+endif()
+
+project(MultiplayerEdit VERSION 0.5.0)
+
 if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS)
     set(CMAKE_OSX_ARCHITECTURES "arm64")
-else()
+    if (NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR CMAKE_OSX_DEPLOYMENT_TARGET STREQUAL "")
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum iOS deployment target" FORCE)
+    endif()
+elseif (APPLE)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
+    if (NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR CMAKE_OSX_DEPLOYMENT_TARGET STREQUAL "")
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS deployment target" FORCE)
+    endif()
 endif()
 
 if (WIN32)
@@ -131,6 +149,15 @@ if(NOT libdatachannel_POPULATED)
                        "return false;"
                        DC_CONTENTS "${DC_CONTENTS}")
         file(WRITE "${DC_CPP}" "${DC_CONTENTS}")
+    endif()
+
+    set(INIT_CPP "${libdatachannel_SOURCE_DIR}/src/impl/init.cpp")
+    if(EXISTS "${INIT_CPP}")
+        file(READ "${INIT_CPP}" INIT_CONTENTS)
+        string(REPLACE "promise.set_exception(std::make_exception_ptr(e));"
+                       "promise.set_exception(std::current_exception());"
+                       INIT_CONTENTS "${INIT_CONTENTS}")
+        file(WRITE "${INIT_CPP}" "${INIT_CONTENTS}")
     endif()
 
     set(WS_CPP "${libdatachannel_SOURCE_DIR}/src/impl/wshandshake.cpp")
