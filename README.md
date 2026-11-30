@@ -1,6 +1,8 @@
-# Multiplayer Edit
-
-<img src="logo.png" width="150" alt="Multiplayer Edit logo" />
+<p align="center">
+  <img src="assets/header.png" alt="Multiplayer Edit" width="650" />
+  <br />
+  <sub>Logo &amp; header artwork by <a href="https://github.com/ArthurSimin">ArthurSimin</a></sub>
+</p>
 
 Real-time collaborative level editing for Geometry Dash! Host a session, invite your friends with a room code, and build levels together in real-time.
 
@@ -61,6 +63,10 @@ See the [servers/signaling/README.md](servers/signaling/README.md) file for setu
 ### 2. Dedicated Servers (Node.js)
 You can run a standalone, headless server that hosts a level 24/7 without needing Geometry Dash open or even installed. Players connect directly to it using an IP address. 
 See the [servers/dedicated/README.md](servers/dedicated/README.md) file for setup and hosting instructions.
+
+## Credits
+
+- Logo & header artwork by [ArthurSimin](https://github.com/ArthurSimin)
 
 ## Support Development
 

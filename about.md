@@ -26,6 +26,10 @@ This mod establishes direct Peer-to-Peer (P2P) connections between players using
 
 Setup instructions for hosting your own Deno signaling server are located in the `server/` directory of the source repository. You can update the **Signaling Server URL** setting in the mod settings in-game to connect to your custom server.
 
+## Credits
+
+- Logo & header artwork by [ArthurSimin](https://github.com/ArthurSimin)
+
 ## Support
 
 If you enjoy this mod and want to support my work, you can do so on my [Patreon](https://www.patreon.com/cw/d050/membership)!
